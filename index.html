@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Cuenta Regresiva a Cartagena!</title>
+    <style>
+        /* --- ESTILOS GENERALES (PARA DESKTOP) --- */
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            color: #333;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: blur(4px) brightness(0.75);
+        }
+
+        .countdown {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 2.5em;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: auto;
+            max-width: 800px;
+        }
+
+        h1 {
+            color: #007A7A;
+            margin-bottom: 20px;
+            font-size: 2.8em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .timer {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .time-segment {
+            background-color: #FFDAB9;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            min-width: 120px;
+        }
+
+        .number {
+            font-size: 3.5em;
+            color: #D2691E;
+            font-weight: bold;
+            display: block;
+        }
+
+        .unit {
+            color: #556B2F;
+            font-size: 1.1em;
+            text-transform: uppercase;
+        }
+        
+        .number.tick {
+            animation: tickAnimation 0.5s ease-in-out;
+        }
+
+        @keyframes tickAnimation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); color: #FF4500; }
+            100% { transform: scale(1); }
+        }
+
+        h2 {
+            color: #007A7A;
+            margin-top: 20px;
+            font-size: 1.8em;
+        }
+
+        /* --- ESTILOS PARA CELULAR (RESPONSIVE) --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .countdown {
+                padding: 1.5em;
+                width: 90%;
+            }
+
+            .timer {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .time-segment {
+                min-width: unset;
+                width: 100%;
+                padding: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .number {
+                font-size: 2.5em;
+            }
+
+            .unit {
+                font-size: 0.9em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://www.viajes.cl/hs-fs/hubfs/Playa%20en%20Cartagena%20de%20Indias%2C%20Colombia%202.jpeg?width=1280&name=Playa%20en%20Cartagena%20de%20Indias%2C%20Colombia%202.jpeg" alt="Playa en Cartagena de Indias" class="background-image">
+        
+        <div class="countdown">
+            <h1>¡Nuestra Aventura en Cartagena! ☀️🌴</h1>
+            <div class="timer">
+                <div class="time-segment">
+                    <span id="days" class="number">0</span>
+                    <span class="unit">Días</span>
+                </div>
+                <div class="time-segment">
+                    <span id="hours" class="number">0</span>
+                    <span class="unit">Horas</span>
+                </div>
+                <div class="time-segment">
+                    <span id="minutes" class="number">0</span>
+                    <span class="unit">Minutos</span>
+                </div>
+                <div class="time-segment">
+                    <span id="seconds" class="number">0</span>
+                    <span class="unit">Segundos</span>
+                </div>
+            </div>
+            <h2>¡El Caribe nos espera! ❤️</h2>
+        </div>
+    </div>
+
+    <script>
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        function updateCountdown() {
+            // Fecha del viaje corregida al año actual
+            const tripDate = new Date('October 4, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = tripDate - now;
+
+            if (diff < 0) {
+                clearInterval(countdownInterval);
+                document.querySelector('.countdown').innerHTML = '<h1>¡Llegó el día! ¡A disfrutar Cartagena! 🎉</h1>';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            secondsEl.classList.add('tick');
+            setTimeout(() => {
+                secondsEl.classList.remove('tick');
+            }, 500);
+
+            daysEl.textContent = days;
+            hoursEl.textContent = hours < 10 ? '0' + hours : hours;
+            minutesEl.textContent = minutes < 10 ? '0' + minutes : minutes;
+            secondsEl.textContent = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
